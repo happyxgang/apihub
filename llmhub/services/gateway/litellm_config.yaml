@@ -1,0 +1,25 @@
+# LiteLLM Proxy (gateway-svc kernel). Wildcard passthrough → upstream test proxy.
+# All 43 upstream models are reachable via "*"; model_info cost keys are illustrative
+# (the platform's authoritative cost is computed by billing-svc, not LiteLLM).
+model_list:
+  - model_name: "*"
+    litellm_params:
+      model: "openai/*"
+      api_base: os.environ/UPSTREAM_BASE_URL
+      api_key: os.environ/UPSTREAM_API_KEY
+
+litellm_settings:
+  # MeteringLogger emits usage → metering-svc (architecture §6.5 / §04)
+  callbacks: ["callbacks.metering_logger.metering_logger_instance"]
+  drop_params: true            # tolerate provider-specific params across models
+  # surface the cost header so clients/ops can see LiteLLM's estimate (cross-check)
+  return_response_headers: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  # virtual-key auth + per-key RPM rate limit (verifies against control-plane, Redis bucket)
+  custom_auth: callbacks.custom_auth.user_api_key_auth
+
+# stream usage so cached/reasoning tokens are present on streaming calls too
+stream_options:
+  include_usage: true

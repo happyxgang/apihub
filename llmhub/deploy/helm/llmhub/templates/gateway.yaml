@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels:
+    {{- include "llmhub.labels" . | nindent 4 }}
+    app: gateway
+spec:
+  replicas: {{ .Values.gateway.replicas }}
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      containers:
+        - name: gateway
+          image: {{ .Values.gateway.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          ports:
+            - containerPort: 4000
+          env:
+            - name: UPSTREAM_BASE_URL
+              value: {{ .Values.upstream.baseUrl | quote }}
+            - name: UPSTREAM_API_KEY
+              valueFrom:
+                secretKeyRef: { name: llmhub-secrets, key: UPSTREAM_API_KEY }
+            - name: LITELLM_MASTER_KEY
+              valueFrom:
+                secretKeyRef: { name: llmhub-secrets, key: LITELLM_MASTER_KEY }
+            - name: ADMIN_KEY
+              valueFrom:
+                secretKeyRef: { name: llmhub-secrets, key: ADMIN_KEY }
+            - name: METERING_URL
+              value: "http://billing-svc:8000"        # metering merged into billing
+            - name: CONTROL_PLANE_URL
+              value: "http://control-plane:8000"
+            - name: REDIS_HOST
+              value: "redis"
+            - name: DEFAULT_ACCOUNT_ID
+              value: {{ .Values.gateway.defaultAccountId | quote }}
+          # httpGet (not tcpSocket): LiteLLM opens the TCP port early, before config &
+          # callbacks load — readiness must gate on the app's own health endpoint.
+          readinessProbe:
+            httpGet: { path: /health/readiness, port: 4000 }
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet: { path: /health/liveliness, port: 4000 }
+            initialDelaySeconds: 40
+            periodSeconds: 15
+          resources:
+            {{- toYaml .Values.gateway.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels:
+    {{- include "llmhub.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.gateway.service.type }}
+  selector:
+    app: gateway
+  ports:
+    - port: {{ .Values.gateway.service.port }}
+      targetPort: 4000
+      {{- if eq .Values.gateway.service.type "NodePort" }}
+      nodePort: {{ .Values.gateway.service.nodePort }}
+      {{- end }}

@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc
+  labels:
+    {{- include "llmhub.labels" . | nindent 4 }}
+    app: billing-svc
+spec:
+  replicas: {{ .Values.billing.replicas }}
+  selector:
+    matchLabels:
+      app: billing-svc
+  template:
+    metadata:
+      labels:
+        app: billing-svc
+    spec:
+      initContainers:
+        {{- include "llmhub.waitForPostgres" . | nindent 8 }}
+      containers:
+        - name: billing-svc
+          image: {{ .Values.billing.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: llmhub-secrets, key: DATABASE_URL }
+            # schema is created/seeded solely by the db-migrate Job (no startup race)
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8000 }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.billing.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: billing-svc
+  labels:
+    {{- include "llmhub.labels" . | nindent 4 }}
+spec:
+  selector:
+    app: billing-svc
+  ports:
+    - port: 8000
+      targetPort: 8000

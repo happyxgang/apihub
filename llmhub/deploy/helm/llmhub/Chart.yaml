@@ -1,0 +1,6 @@
+apiVersion: v2
+name: llmhub
+description: LLM Hub GA-core — LiteLLM gateway + metering-svc + billing-svc + Postgres
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

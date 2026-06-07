@@ -1,0 +1,21 @@
+LLM Hub GA-core installed (release {{ .Release.Name }}, namespace {{ .Release.Namespace }}).
+
+Components: gateway (LiteLLM) · metering-svc · billing-svc · postgres
+Upstream:   {{ .Values.upstream.baseUrl }}
+
+Gateway (NodePort {{ .Values.gateway.service.nodePort }}):
+  minikube service gateway -n {{ .Release.Namespace }} --url
+
+Call it (OpenAI-compatible) with the master key:
+  curl $GW/v1/chat/completions \
+    -H "Authorization: Bearer {{ .Values.gateway.masterKey }}" \
+    -H "Content-Type: application/json" \
+    -d '{"model":"gpt-5.4","messages":[{"role":"user","content":"hi"}],"max_tokens":20}'
+
+Then verify metered billing (port-forward the platform services):
+  kubectl -n {{ .Release.Namespace }} port-forward svc/metering-svc 18080:8000 &
+  curl "http://localhost:18080/v1/usage?account_id={{ .Values.gateway.defaultAccountId }}"
+  kubectl -n {{ .Release.Namespace }} port-forward svc/billing-svc 18081:8000 &
+  curl "http://localhost:18081/v1/wallets/{{ .Values.gateway.defaultAccountId }}"
+
+Or run the end-to-end smoke test:  make smoke

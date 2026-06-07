@@ -1,0 +1,53 @@
+# Default values. Secrets (upstream key, master key, pg password) should be
+# overridden at install time (the deploy script injects upstream.apiKey from config.json).
+imagePullPolicy: IfNotPresent
+
+postgres:
+  image: postgres:16-alpine
+  db: llmhub
+  user: llmhub
+  password: llmhub-dev-pw          # OVERRIDE in production
+  resources:
+    requests: { cpu: "100m", memory: "128Mi" }
+    limits:   { cpu: "1",    memory: "512Mi" }
+
+upstream:
+  baseUrl: "https://llm-proxy.forgeax.com"
+  apiKey: "REPLACE_ME"             # injected by deploy-minikube.sh from config.json
+
+gateway:
+  image: llmhub/gateway:dev
+  masterKey: "sk-hub-master-dev"   # OVERRIDE in production
+  defaultAccountId: "acct_demo"
+  replicas: 1
+  service:
+    type: NodePort
+    port: 4000
+    nodePort: 30400
+  resources:
+    requests: { cpu: "100m", memory: "256Mi" }
+    limits:   { cpu: "1",    memory: "1Gi" }
+
+controlplane:
+  image: llmhub/control-plane:dev
+  replicas: 1
+  resources:
+    requests: { cpu: "50m", memory: "128Mi" }
+    limits:   { cpu: "500m", memory: "256Mi" }
+
+billing:
+  image: llmhub/billing:dev          # consolidated: metering + pricing + wallet + stats
+  replicas: 1
+  resources:
+    requests: { cpu: "50m", memory: "128Mi" }
+    limits:   { cpu: "500m", memory: "256Mi" }
+
+redis:
+  image: redis:7-alpine
+  resources:
+    requests: { cpu: "50m", memory: "64Mi" }
+    limits:   { cpu: "300m", memory: "256Mi" }
+
+demo:
+  enabled: true            # SEED_DEMO: create demo tenants + deterministic keys (LOCAL ONLY;
+                           # set false in production so no usable keys land in the DB)

@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: control-plane
+  labels:
+    {{- include "llmhub.labels" . | nindent 4 }}
+    app: control-plane
+spec:
+  replicas: {{ .Values.controlplane.replicas }}
+  selector:
+    matchLabels:
+      app: control-plane
+  template:
+    metadata:
+      labels:
+        app: control-plane
+    spec:
+      initContainers:
+        {{- include "llmhub.waitForPostgres" . | nindent 8 }}
+      containers:
+        - name: control-plane
+          image: {{ .Values.controlplane.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: llmhub-secrets, key: DATABASE_URL }
+            - name: ADMIN_KEY
+              valueFrom:
+                secretKeyRef: { name: llmhub-secrets, key: ADMIN_KEY }
+            # schema is created/seeded solely by the db-migrate Job (no startup race)
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8000 }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.controlplane.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: control-plane
+  labels:
+    {{- include "llmhub.labels" . | nindent 4 }}
+spec:
+  selector:
+    app: control-plane
+  ports:
+    - port: 8000
+      targetPort: 8000

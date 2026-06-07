@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.tencentcloud.com)",
+      "WebSearch",
+      "WebFetch(domain:openrouter.ai)",
+      "Bash(grep -c '```mermaid' 01-产品需求文档-PRD.md)",
+      "Bash(echo \"PRD mermaid:  $\\(grep -c '```mermaid' 01-产品需求文档-PRD.md\\)\")",
+      "Bash(grep -c '```mermaid' 02-架构设计文档.md)",
+      "Bash(echo \"ARCH mermaid: $\\(grep -c '```mermaid' 02-架构设计文档.md\\)\")",
+      "Bash(grep -c '```' 01-产品需求文档-PRD.md)",
+      "Bash(grep -n -E '\\(撰写|引用设计基线|严格引用\\).*。$' 01-产品需求文档-PRD.md 02-架构设计文档.md)"
+    ]
+  }
+}

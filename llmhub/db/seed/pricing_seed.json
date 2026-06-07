@@ -1,0 +1,694 @@
+[
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "claude-opus-4-6",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "15",
+        "output_price": "75",
+        "cached_price": "1.5",
+        "cache_creation_price": "18.75",
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "claude-opus-4-7",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "15",
+        "output_price": "75",
+        "cached_price": "1.5",
+        "cache_creation_price": "18.75",
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "claude-opus-4-8",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "15",
+        "output_price": "75",
+        "cached_price": "1.5",
+        "cache_creation_price": "18.75",
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "claude-sonnet-4-6",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "3",
+        "output_price": "15",
+        "cached_price": "0.3",
+        "cache_creation_price": "3.75",
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "claude-sonnet-4-6-20260320",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "3",
+        "output_price": "15",
+        "cached_price": "0.3",
+        "cache_creation_price": "3.75",
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "claude-sonnet-4-6-bedrock",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "3",
+        "output_price": "15",
+        "cached_price": "0.3",
+        "cache_creation_price": "3.75",
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "codex-5.3",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.5",
+        "output_price": "6",
+        "cached_price": "0.15",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "deepseek-v4-flash",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.14",
+        "output_price": "0.28",
+        "cached_price": "0.014",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "deepseek-v4-flash-openai",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.14",
+        "output_price": "0.28",
+        "cached_price": "0.014",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "deepseek-v4-pro",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "1.7",
+        "cached_price": "0.06",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "deepseek-v4-pro-openai",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "1.7",
+        "cached_price": "0.06",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "deepseek-v4-pro-thinking",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "1.7",
+        "cached_price": "0.06",
+        "cache_creation_price": null,
+        "reasoning_price": "1.7"
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "doubao-seed-2.0-code",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.3",
+        "output_price": "1.2",
+        "cached_price": "0.06",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "doubao-seed-2.0-pro",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.3",
+        "output_price": "1.2",
+        "cached_price": "0.06",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gemini-2.5-flash",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "5.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gemini-2.5-pro",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "5.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gemini-3-pro-image",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "5.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gemini-3.1-flash",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "5.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gemini-3.1-flash-image",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "5.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gemini-3.1-pro",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "5.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gemini-3.5-flash",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "5.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "glm-5",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.2",
+        "cached_price": "0.11",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "glm-5.1",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.2",
+        "cached_price": "0.11",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "glm-5.1-thinking",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.2",
+        "cached_price": "0.11",
+        "cache_creation_price": null,
+        "reasoning_price": "2.2"
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "glm/glm-5",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.2",
+        "cached_price": "0.11",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "glm/glm-5.1",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.2",
+        "cached_price": "0.11",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gpt-5.4",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.25",
+        "output_price": "10",
+        "cached_price": "0.125",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "gpt-5.5",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.25",
+        "output_price": "10",
+        "cached_price": "0.125",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "hy3-preview",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.5",
+        "output_price": "2.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "hy3-preview-thinking",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.5",
+        "output_price": "2.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": "2.0"
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "kimi-k2.5",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.5",
+        "cached_price": "0.15",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "kimi-k2.6",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.5",
+        "cached_price": "0.15",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "minimax",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.5",
+        "output_price": "2.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "minimax-m2.7",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.5",
+        "output_price": "2.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "minimax-m3",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.6",
+        "output_price": "2.4",
+        "cached_price": "0.12",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      },
+      {
+        "min_input_tokens": 512000,
+        "input_price": "1.2",
+        "output_price": "4.8",
+        "cached_price": "0.24",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "qwen-max",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.4",
+        "output_price": "1.2",
+        "cached_price": "0.08",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "qwen-plus",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "0.4",
+        "output_price": "1.2",
+        "cached_price": "0.08",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  },
+  {
+    "pricing_version": "ga-seed-1",
+    "model": "__default__",
+    "region": "default",
+    "variant": "hosted",
+    "currency": "USD",
+    "tiers": [
+      {
+        "min_input_tokens": 0,
+        "input_price": "1.0",
+        "output_price": "3.0",
+        "cached_price": "0.1",
+        "cache_creation_price": null,
+        "reasoning_price": null
+      }
+    ],
+    "active": true
+  }
+]
